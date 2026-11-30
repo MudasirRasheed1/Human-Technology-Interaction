@@ -1,9 +1,15 @@
-streamlit>=1.50
-openai>=1.40
-python-dotenv
-altair
-scikit-learn
-scipy
-pandas
-numpy
-joblib
+# Emotion-aware chatbot: everything needed to run the app, the study screens, the admin dashboard
+# and the simulated / K-EmoCon sensor bridge. Tested with Python 3.10.
+#   pip install -r requirements.txt
+streamlit==1.64.0
+openai==2.46.0
+python-dotenv==1.2.2
+altair==6.2.2
+pandas==2.3.3
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.2
+joblib==1.5.3
+
+# Real sensors (only on the lab computer that has the devices), see USER_MANUAL.md:
+#   pip install -r requirements-sensors.txt

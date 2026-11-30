@@ -60,7 +60,9 @@ class TestChat:
 
     def stream(self, messages):
         system, user = messages[0]["content"], messages[-1]["content"]
-        injected = [line for line in system.splitlines() if line.startswith(("Valence:", "Arousal:", "[User affect"))]
+        injected = [line for line in system.splitlines() if line.startswith(("Valence:", "Arousal:", "[User affect",
+                                                                              "Detected emotion:", "Reply rule for",
+                                                                              "In this reply you may"))]
         yield ("**[test reply]** The model would receive:\n\n"
                + ("\n".join(f"- {line}" for line in injected) or "- no affect readings (static condition)")
                + f"\n\nYou said: {user}")

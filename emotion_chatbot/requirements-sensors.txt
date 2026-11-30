@@ -1,0 +1,6 @@
+# Extra packages for live sensors. Not needed for the simulator or the K-EmoCon replay.
+-r requirements.txt
+bleak==3.1.0         # Bluetooth chest straps (Movesense, Suunto, Polar, Garmin)
+pylsl>=1.16          # Lab Streaming Layer: ECG strap, PPG, eye tracker
+opencv-python>=4.9   # webcam
+mediapipe==0.10.21   # face and pose landmarks (uses mp.solutions; nothing is trained, video is never saved)

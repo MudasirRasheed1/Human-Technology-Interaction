@@ -1,0 +1,51 @@
+{
+  "_how_to_use": "Copy this file to sensors_config.json, change the stream names to the ones your devices publish, delete what you do not have, then run: python sensor_bridge.py --source lsl --config sensors_config.json",
+  "_find_your_streams": "List the LSL streams on the network with: python -c \"import pylsl; [print(s.name(), '|', s.type(), '|', s.channel_count(), 'ch |', s.nominal_srate(), 'Hz') for s in pylsl.resolve_streams()]\"",
+  "_keys": "Each key on the left is one of our raw streams (see sensor_hub/base.py STREAMS). Keys starting with _ are comments and are ignored.",
+  "_fields": {
+    "name": "exact LSL stream name (preferred)",
+    "type": "LSL stream type; used only when name is empty",
+    "channel": "which channel holds the value (0 = first)",
+    "channels": "several channels that together make one value: gaze [x, y] or accelerometer [x, y, z]",
+    "scale": "optional: multiply every value by this, to get the unit in STREAMS (e.g. 0.001 for microvolts to mV)"
+  },
+
+  "ecg": {
+    "_device": "ECG chest strap: Polar H10 raw ECG (130 Hz, microvolts), e.g. sent to LSL by a Polar relay app or script such as PolarBand2lsl",
+    "name": "PolarH10_ECG", "type": "ECG", "channel": 0, "scale": 0.001
+  },
+  "rr_ms": {
+    "_device": "Polar H10 RR intervals: one sample per heartbeat, in ms. Keep this even with ECG; the better one is used",
+    "name": "PolarH10_RR", "type": "RR", "channel": 0
+  },
+
+  "ppg": {
+    "_device": "PPG on the finger or wrist (e.g. Shimmer GSR+ PPG or BITalino PPG); raw units are fine",
+    "name": "Shimmer_PPG", "type": "PPG", "channel": 0
+  },
+  "acc": {
+    "_device": "Accelerometer on the same hand as the PPG, in g; big hand movement marks the PPG as noisy. For m/s2 use scale 0.102",
+    "name": "Shimmer_ACC", "type": "ACC", "channels": [0, 1, 2], "scale": 1.0
+  },
+
+  "pupil": {
+    "_device": "Face-mounted eye tracker (e.g. Pupil Labs Core via the LSL relay plugin): pupil diameter in mm, 0 while blinking. Check the channel order in your relay's stream description",
+    "name": "pupil_capture", "type": "Gaze", "channel": 3
+  },
+  "gaze": {
+    "_device": "Gaze point on the screen, normalised 0-1 (x, y). Pupil Labs needs surface tracking so gaze is in screen coordinates",
+    "name": "pupil_capture", "type": "Gaze", "channels": [1, 2]
+  },
+  "gaze_on_screen": {
+    "_device": "Optional: 1 while looking at the screen, 0 otherwise. Without it, gaze outside 0-1 counts as off screen",
+    "name": "pupil_capture_surface", "type": "OnSurface", "channel": 0
+  },
+  "blink": {
+    "_device": "Optional: one marker per blink. Without it, blinks are counted from short pupil dropouts",
+    "name": "pupil_capture_blinks", "type": "Markers", "channel": 0
+  },
+  "fixation": {
+    "_device": "Optional: one sample per fixation with its duration in ms. Without it, fixations are found from the gaze points",
+    "name": "pupil_capture_fixations", "type": "Fixations", "channel": 0
+  }
+}

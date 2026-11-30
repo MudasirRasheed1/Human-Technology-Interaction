@@ -1,4 +1,11 @@
-# Emotion-aware chatbot (valence/arousal version)
+# Emotion-aware chatbot
+
+**Study mode (Nov 2026):** `streamlit run app.py` now opens the participant study flow (`/study`: Form 1 →
+baseline → chat → quiz → form, twice → Form 4), with a researcher dashboard at `/admin`, a sensor bridge
+(`sensor_bridge.py`) and a SQLite database (`data/study.db`). See **[USER_MANUAL.md](USER_MANUAL.md)**.
+The valence/arousal lab chatbot described below is unchanged and lives at `/lab` (`views/lab.py`).
+
+## Lab chatbot (valence/arousal version)
 
 ```
 wearable signals (every 5 s)                         user message
